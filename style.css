@@ -1,0 +1,898 @@
+:root {
+  --accent: rgb(49, 179, 231);
+  --accent-25: rgba(49, 179, 231, 0.25);
+  --accent-50: rgba(49, 179, 231, 0.5);
+  --accent-75: rgba(49, 179, 231, 0.75);
+  --accent-rgb: 49, 179, 231;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  background: no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: white;
+  padding: 40px 20px;
+  overflow-x: hidden !important;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0 auto;
+}
+
+.badge-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+  
+  .spotify-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  
+  .spotify-inner .badge {
+    display: none;
+  }
+  
+  .badge-mobile {
+    display: block;
+    position: static;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  
+  .title {
+    padding-right: 0 !important;
+  }
+  
+  .commit-cells {
+    grid-template-columns: repeat(7, 1fr) !important;
+  }
+  
+  .commits-card {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .skeleton-commit-cells {
+    grid-template-columns: repeat(7, 1fr) !important;
+  }
+  
+  .steam-cover {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+}
+
+.profile-card {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.name {
+  margin: 0;
+  font-size: 26px;
+  justify-content: center;
+}
+
+.aka {
+  color: #aaaaaa;
+  margin-top: 5px;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  margin-top: 20px;
+  justify-content: center;
+  gap: 15px;
+}
+
+.socials a {
+  text-decoration: none;
+  padding: 8px 16px;
+  background: rgba(22, 22, 22, 0.5);
+  border-radius: 50px;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+  justify-content: center;
+  display: inline-flex;
+}
+
+.socials a:hover {
+  transform: scale(1.08);
+  background: var(--accent);
+}
+
+.spotify-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.spotify-card {
+  position: relative;
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  transition: box-shadow 0.3s ease;
+}
+
+.spotify-inner {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 1;
+}
+
+.spotify-inner:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.spotify-inner .badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.badge.live {
+  background: var(--accent);
+  color: black;
+}
+
+.badge.last {
+  background: #2a2a2a;
+  color: #aaaaaa;
+}
+
+.cover {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.title {
+  font-weight: bold;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  padding-right: 140px;
+}
+
+.artist {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.progress-bar {
+  height: 4px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+
+.time {
+  font-size: 12px;
+  color: #aaaaaa;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.spotify-link {
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+.spotify-link:hover {
+  text-decoration: underline;
+}
+
+.description {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.description-header {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.description-content {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.description-content:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.steam-card {
+  position: relative;
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.steam-games {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.steam-game {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.steam-game:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.steam-cover {
+  width: 72px;
+  height: 108px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.steam-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.steam-title {
+  font-weight: 600;
+}
+
+.steam-status {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.steam-status.playing {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.steam-status.playing::before {
+  content: "● ";
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+.steam-playtime {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+}
+
+.steam-store-btn {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  align-self: center;
+}
+
+.steam-store-btn:hover {
+  text-decoration: underline;
+}
+
+.commits-card {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.commits-row {
+  display: flex;
+  gap: 12px;
+}
+
+.commit-graph {
+  flex: 1;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  position: relative;
+  z-index: 0;
+}
+
+.commit-graph:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+  z-index: 5;
+}
+
+.commit-graph-label {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.commit-cells {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+
+.commit-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #1a1a1a;
+  cursor: pointer;
+  position: relative;
+}
+
+.commit-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.commit-cell:hover .commit-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.commit-cell.level-1 { background: var(--accent-25); }
+.commit-cell.level-2 { background: var(--accent-50); }
+.commit-cell.level-3 { background: var(--accent-75); }
+.commit-cell.level-4 { background: var(--accent); }
+
+.project-card {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.project-inner {
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 14px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 1;
+}
+
+.project-inner:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.project-name {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.project-stage {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 12px;
+}
+
+.project-bar-wrap {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.project-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.project-percent {
+  font-size: 11px;
+  color: #555;
+  margin-top: 6px;
+  text-align: right;
+}
+
+.discord-card {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.discord-inner {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 1;
+}
+
+.discord-inner:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.server-icon {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.server-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.server-info .spotify-link {
+  margin-top: 0;
+  align-self: flex-start;
+}
+
+.server-name {
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.server-members {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.discord-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.discord-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.discord-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(25, 25, 25, 0.9);
+  margin-left: -8px;
+}
+
+.discord-avatars .discord-avatar:first-child {
+  margin-left: 0;
+}
+
+.discord-online-count {
+  font-size: 13px;
+  color: #aaa;
+}
+
+.server-desc {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.discord-avatars-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+.discord-avatars-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}
+
+.skeleton-card {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.skeleton-header {
+  height: 24px;
+  width: 140px;
+  margin-bottom: 12px;
+}
+
+.skeleton-inner {
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.skeleton-commit-cells {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 4px;
+}
+
+.skeleton-cover {
+  width: 100px;
+  height: 100px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.skeleton-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-line-title {
+  height: 16px;
+  width: 70%;
+}
+
+.skeleton-line-artist {
+  height: 12px;
+  width: 45%;
+}
+
+.skeleton-line-bar {
+  height: 4px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.reading-cover {
+  width: 100px;
+  height: 154px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+.reading-inner {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 1;
+}
+
+.reading-inner:hover {
+  transform: scale(1.02);
+  background: rgba(0,0,0,0.4);
+}
+
+.reading-name {
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.reading-author {
+  font-size: 13px;
+  color: #aaa;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.reading-project-bar-wrap {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.reading-project-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.synopsis {
+  font-size: 12px;
+  color: #888;
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+
+.note-toggle {
+  font-size: 12px;
+  color: rgb(148, 163, 184);
+  cursor: pointer;
+  margin-top: 8px;
+  user-select: none;
+  display: inline-block;
+  transition: color 0.2s;
+}
+
+.note-toggle:hover {
+  color: var(--accent);
+}
+
+.note-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  font-size: 13px;
+  color: #aaa;
+  font-style: italic;
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+.note-body.open {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+.spotify-inner,
+.steam-game,
+.reading-inner,
+.discord-inner {
+  transition: all 0.3s ease;
+}
+
+.spotify-inner.expanded,
+.steam-game.expanded,
+.reading-inner.expanded,
+.discord-inner.expanded {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.spotify-inner.expanded .cover {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+.discord-inner.expanded .server-icon {
+  width: 50%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+.steam-game.expanded .steam-cover {
+  width: 100%;
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+.reading-inner.expanded .reading-cover {
+  width: 50%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  align-self: center;
+  transition: all 0.3s ease;
+}
+
+.spotify-inner.expanded .track-info {
+  width: 100%;
+}
+
+.spotify-inner.expanded .progress-container {
+  width: 100%;
+}
+
+.spotify-inner.expanded .progress-bar {
+  width: 100%;
+}
+
+.library {
+  background: rgba(25, 25, 25, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.library-btn {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.library-header {
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.library-btn a {
+  text-decoration: none;
+  padding: 20px 24px;
+  background: rgba(22, 22, 22, 0.5);
+  border-radius: 50px;
+  color: white;
+  font-weight: bold;
+  transition: 0.2s;
+  justify-content: center;
+}
+
+.library-btn a:hover {
+  transform: scale(1.08);
+  background: var(--accent);
+}

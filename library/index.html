@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Library | Sparoww</title>
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="library.css"/>
+</head>
+<body>
+
+  <div class="lib-wrapper">
+
+    <header class="lib-header">
+      <a href="../" class="lib-back">← back</a>
+      <h1 class="lib-title">The Library</h1>
+      <p class="lib-sub">books · projects · games · music · servers</p>
+    </header>
+      
+    <!-- <div class="maintenance">The Library is currently under maintenance.</div> -->
+
+    <nav class="lib-topbar">
+      <button class="lib-filter active" data-filter="all">All</button>
+      <button class="lib-filter" data-filter="books">Books</button>
+      <button class="lib-filter" data-filter="projects">Projects</button>
+      <button class="lib-filter" data-filter="games">Games</button>
+      <button class="lib-filter" data-filter="music">Music</button>
+      <button class="lib-filter" data-filter="discord">Discord</button>
+      <select class="lib-sort">
+        <option data-sort="default" disabled selected hidden>Sort by</option>
+        <option data-sort="rating_down">Rating ↓</option>
+        <option data-sort="rating_up">Rating ↑</option>
+        <option data-sort="name_az">A–Z</option>
+        <option data-sort="name_za">Z-A</option>
+        <option data-sort="playtime_down">Playtime ↓</option>
+        <option data-sort="playtime_up">Playtime ↑</option>
+      </select>
+    </nav>
+
+
+    <div class="lib-grid" id="lib-grid"></div>
+
+  </div>
+
+  <script src="../background.js"></script>
+  <script src="../data.js"></script>
+  <script src="../notes.js"></script>
+  <script src="../effects.js"></script>
+  <script src="library.js"></script>
+  
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "490a80ce7e6a4e25ab767f588a5a483c"}'></script><!-- Cloudflare Pages Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"21032e06d1fd481a894155d9b25062f0","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
